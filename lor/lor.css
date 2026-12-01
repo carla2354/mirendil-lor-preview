@@ -9,7 +9,7 @@ html[data-theme="dark"] { --lor-secondary: #a7a7a3; }
 .footer a { color: var(--lor-secondary); }
 
 .lor-intro {
-  padding: 100px 24px 68px;
+  padding: 104px 24px 68px; /* puts "2.0" at the same height as on Join us and News */
   text-align: center;
 }
 .lor-intro__title {
@@ -716,7 +716,7 @@ html[data-theme="dark"] .lor-demos {
   .lor-mechanism__access { border-top: 0; padding-top: 0; }
   .lor-sequence__actors { font-size: 17px; }
 
-  .lor-intro { padding: 56px 22px 52px; }
+  .lor-intro { padding: 104px 22px 52px; }
   .lor-block, .lor-final { padding-left: 22px; padding-right: 22px; }
   .lor-block { padding-top: 80px; }
   .lor-block__title { margin-bottom: 32px; }
