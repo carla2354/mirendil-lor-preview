@@ -604,9 +604,14 @@ html[data-theme="dark"] .lor-demos {
   .lor-demos { padding-top: 64px; padding-bottom: 64px; }
 }
 /* Expand with the window, giving recordings 25% more width at desktop size. */
+/* Double side padding (48px). The text column keeps the width it had in the
+   original three-column grid with 24px padding; the video absorbs the change. */
 .lor-demo {
+  --demo-text: calc((min(100vw, 1315px) - 112px) / 3);
   width: 1315px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-left: 48px;
+  padding-right: 48px;
+  grid-template-columns: var(--demo-text) minmax(0, 1fr);
   column-gap: 32px;
   align-items: center;
 }
@@ -615,11 +620,12 @@ html[data-theme="dark"] .lor-demos {
   grid-row: 1;
   width: calc(100% - 30px);
 }
-.lor-demo__media { min-width: 0; margin: 0; grid-column: 2 / 4; grid-row: 1; }
-.lor-demo.lor-duo--flip > .lor-duo__text { grid-column: 3; justify-self: end; }
-.lor-demo.lor-duo--flip > .lor-demo__media { grid-column: 1 / 3; }
+.lor-demo__media { min-width: 0; margin: 0; grid-column: 2; grid-row: 1; }
+.lor-demo.lor-duo--flip { grid-template-columns: minmax(0, 1fr) var(--demo-text); }
+.lor-demo.lor-duo--flip > .lor-duo__text { grid-column: 2; justify-self: end; }
+.lor-demo.lor-duo--flip > .lor-demo__media { grid-column: 1; }
 @media (max-width: 860px) {
-  .lor-demo { grid-template-columns: minmax(0, 1fr); }
+  .lor-demo, .lor-demo.lor-duo--flip { grid-template-columns: minmax(0, 1fr); padding-left: 44px; padding-right: 44px; }
   .lor-demo > .lor-duo__text { justify-self: end; }
   .lor-demo > .lor-duo__text,
   .lor-demo > .lor-demo__media,
