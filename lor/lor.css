@@ -6,7 +6,6 @@
 /* Page-local secondary ink stays readable on white and both soft bands. */
 :root { --lor-secondary: #61615f; }
 html[data-theme="dark"] { --lor-secondary: #a7a7a3; }
-.sidebar--top .nav__item,
 .footer a { color: var(--lor-secondary); }
 
 .lor-intro {
@@ -555,8 +554,7 @@ html[data-theme="dark"] .lor-compute { --pre: repeating-linear-gradient(135deg, 
 /* Natural-height scene; JS freezes the page while its pairs change. */
 html { scrollbar-gutter: stable; }
 html.lor-hold { overflow: hidden; }
-/* Keep the scrollbar space reserved so freezing the page never shifts the layout. */
-html { scrollbar-gutter: stable; }
+
 .lor-story__stage {
   position: relative;
   display: grid;

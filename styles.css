@@ -215,7 +215,7 @@ html[data-theme="dark"] .hero__mark { filter: invert(1); }
 .hero__mark { width: 60px; height: auto; display: block; }
 
 /* ── Sections ─────────────────────────────────────────────────── */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 .section { padding: 84px 24px; scroll-margin-top: 24px; }
 
 .section__num {
@@ -672,8 +672,6 @@ html { scroll-behavior: smooth; }
   transition: opacity 0.15s ease;
 }
 .sidebar--top .nav__item.is-active { background: none; }
-/* Product pages (Lor) mark their own tab in full ink, as in Figma. */
-.sidebar--top .nav__item[aria-current="page"] { color: var(--ink); }
 .sidebar--top .nav__item:hover,
 .sidebar--top .nav__item:focus-visible {
   color: var(--ink);
@@ -699,6 +697,22 @@ html { scroll-behavior: smooth; }
   transform: none;
 }
 .sidebar--top .sidebar__footer { margin: 0 0 0 14px; }
+
+/* Desktop top bar hover: the index sits under the label (not beside it), and
+   the left line is the light divider colour, spanning both lines. Positioned
+   absolutely so neighbouring items never move. */
+@media (min-width: 861px) {
+  .sidebar--top .nav__item::before { background: var(--line); top: 11px; bottom: -7px; }
+  .sidebar--top .nav__item .nav__num {
+    position: absolute;
+    left: 12px;
+    top: calc(100% - 8px);
+    line-height: 1.2;
+    transform: translateY(-3px);
+  }
+  .sidebar--top .nav__item:hover .nav__num,
+  .sidebar--top .nav__item:focus-visible .nav__num { transform: none; }
+}
 
 .app--top .main { margin-left: 0; }
 .app--top .hero { padding: 40px 24px 12px; }
