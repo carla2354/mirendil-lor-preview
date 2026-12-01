@@ -149,7 +149,7 @@ html[data-theme="dark"] .lor-handoff { background: linear-gradient(115deg, #1c1c
 }
 
 /* Connectors: 4-column tile grid with hairlines */
-.lor-connect { padding-bottom: 72px; }
+.lor-connect { padding-bottom: 92px; }
 .lor-connect + .latest { margin-top: 0; }
 .lor-connect + .latest .latest__label { padding-top: 72px; }
 .lor-rule { border-top: 1px solid var(--line); }
