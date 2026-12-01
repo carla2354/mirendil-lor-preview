@@ -829,3 +829,7 @@ html[data-theme="dark"] .lor-flow__msg--back::after { border-right-color: #4a4a4
 @media (prefers-reduced-motion: reduce) {
   .lor-flow .lor-flow__msg { opacity: 1; animation: none !important; }
 }
+
+/* Video headings wrap naturally, balanced so two lines read evenly
+   ("Run hundreds of / agents at once") without a forced break. */
+.lor-demo .lor-block__title { text-wrap: balance; }
