@@ -84,7 +84,14 @@
   var active = 0, held = false, rearmed = true, lastY = scrollY;
   var acc = 0, quietUntil = 0, dwellUntil = 0, locked = false, touchY = null;
 
+  var tabs = Array.from(story.querySelectorAll(".lor-story__tab"));
+  var dots = Array.from(story.querySelectorAll(".lor-story__dots i"));
   function render() {
+    tabs.forEach(function (t, i) {
+      t.classList.toggle("is-active", i === active);
+      t.setAttribute("aria-selected", i === active ? "true" : "false");
+    });
+    dots.forEach(function (d, i) { d.classList.toggle("is-active", i === active); });
     [steps, visuals].forEach(function (items) {
       items.forEach(function (item, i) {
         var hidden = !stacked.matches && i !== active;
@@ -169,6 +176,13 @@
     input(e.shiftKey && e.key === " " ? -60 : keys[e.key]);
   });
   window.addEventListener("resize", function () { if (stacked.matches) release(); render(); });
+  // Tabs jump straight to a pair.
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      active = +t.dataset.go; acc = 0; locked = true; dwellUntil = Date.now() + 450;
+      render();
+    });
+  });
   render();
 })();
 

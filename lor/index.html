@@ -33,7 +33,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="/mirendil-lor-preview/styles.css?v=105" />
-  <link rel="stylesheet" href="/mirendil-lor-preview/lor/lor.css?v=104" />
+  <link rel="stylesheet" href="/mirendil-lor-preview/lor/lor.css?v=110" />
 </head>
 <body>
   <div class="app app--top">
@@ -142,6 +142,12 @@
       <!-- White-background scrollytelling: a pinned visual follows the text. -->
       <div class="lor-block lor-story">
         <div class="lor-story__stage">
+        <div class="lor-story__tabs" role="tablist" aria-label="How Lor works, models and compute">
+          <button type="button" class="lor-story__tab" role="tab" data-go="0">How it works</button>
+          <button type="button" class="lor-story__tab" role="tab" data-go="1">Models</button>
+          <button type="button" class="lor-story__tab" role="tab" data-go="2">Compute</button>
+        </div>
+        <div class="lor-story__dots" aria-hidden="true"><i></i><i></i><i></i></div>
         <section class="lor-story__step" data-step="0" aria-labelledby="lor-how-title">
 <div class="lor-mechanism__intro">
           <h2 class="lor-block__title" id="lor-how-title">How Lor works</h2>
@@ -386,6 +392,6 @@
   </div>
 
   <script src="/mirendil-lor-preview/script.js?v=29"></script>
-  <script src="/mirendil-lor-preview/lor/lor.js?v=modules-27"></script>
+  <script src="/mirendil-lor-preview/lor/lor.js?v=modules-28"></script>
 </body>
 </html>
