@@ -743,10 +743,9 @@ html[data-theme="dark"] .lor-demos {
 .lor-story__step.is-active, .lor-story__visual.is-active { transition: opacity 0.6s ease, visibility 0s; }
 
 /* How Lor works: three soft columns with request/response arrows. */
-.lor-flow__caption { margin: 0 0 24px; font: 400 13px/1.5 var(--sans); color: #8d8d8a; }
-html[data-theme="dark"] .lor-flow__caption { color: #8a8a87; }
+.lor-flow__caption { text-align: center; margin: 0 0 24px; font: 400 13px/1.45 var(--sans); color: var(--lor-secondary); }
 .lor-flow__caption span { margin-inline: 6px; }
-.lor-flow { position: relative; margin: 0; height: 370px; --flow-gap: 20px; }
+.lor-flow { position: relative; display: block; width: 100%; margin: 0; height: 392px; --flow-gap: 10px; }
 .lor-flow__cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -754,26 +753,28 @@ html[data-theme="dark"] .lor-flow__caption { color: #8a8a87; }
   height: 100%;
 }
 .lor-flow__col {
-  padding-top: 48px;
+  padding-top: 64px;
   border-radius: 14px;
-  background: linear-gradient(180deg, #f4f5f5 0%, #f6f7f7 55%, rgba(246, 247, 247, 0) 100%);
+  /* Neutral at the top-left, cooling to a light blue-gray, then fading out. */
+  background: linear-gradient(165deg, #f5f5f5 0%, #f1f5f7 50%, rgba(241, 246, 248, 0) 100%);
   text-align: center;
   font: 400 16px/1.35 var(--sans);
-  color: var(--ink);
+  color: var(--lor-secondary);
 }
 html[data-theme="dark"] .lor-flow__col {
   background: linear-gradient(180deg, #1b1d1d 0%, #191b1b 55%, rgba(25, 27, 27, 0) 100%);
 }
-.lor-flow__icon { display: block; width: 28px; height: 28px; margin: 0 auto 6px; color: #c4c4c1; }
+.lor-flow__icon { display: block; width: 39px; height: 39px; margin: 0 auto 1px; color: #ccdade; } /* arrow blue, a touch lighter */
 html[data-theme="dark"] .lor-flow__icon { color: #5c5c5e; }
-.lor-flow__icon--app { transform: scale(0.85); }
+.lor-flow__icon { position: relative; top: -10px; }
+.lor-flow__icon--app { transform: scale(0.765); }
 .lor-flow__msgs { position: absolute; inset: 0; pointer-events: none; }
 .lor-flow__msg {
   position: absolute;
   padding-bottom: 12px;
   text-align: center;
-  font: 400 13px/1.3 var(--sans);
-  color: #8d8d8a;
+  font: 400 13px/1.45 var(--sans);
+  color: var(--lor-secondary);
   /* Column centers: 1/6, 1/2 and 5/6 of the width (gap-corrected). */
   --c1: calc((100% - 2 * var(--flow-gap)) / 6);
   --c2: 50%;
@@ -781,10 +782,10 @@ html[data-theme="dark"] .lor-flow__icon { color: #5c5c5e; }
 }
 .lor-flow__msg--a { left: var(--c1); right: calc(100% - var(--c2)); }
 .lor-flow__msg--b { left: var(--c2); right: calc(100% - var(--c3)); }
-.lor-flow__msg:nth-child(1) { top: 177px; }
-.lor-flow__msg:nth-child(2) { top: 201px; }
-.lor-flow__msg:nth-child(3) { top: 257px; }
-.lor-flow__msg:nth-child(4) { top: 285px; }
+.lor-flow__msg:nth-child(1) { top: 199px; }
+.lor-flow__msg:nth-child(2) { top: 223px; }
+.lor-flow__msg:nth-child(3) { top: 279px; }
+.lor-flow__msg:nth-child(4) { top: 307px; }
 /* Line fades in from its tail; a small triangle marks the head. */
 .lor-flow__msg::before {
   content: "";
@@ -794,20 +795,19 @@ html[data-theme="dark"] .lor-flow__icon { color: #5c5c5e; }
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, rgba(220, 220, 218, 0), #dcdcda 35%);
+  background: linear-gradient(90deg, rgba(198, 213, 217, 0), #c6d5d9 35%);
 }
 .lor-flow__msg::after {
   content: "";
   position: absolute;
   right: 0;
   bottom: -4px;
-  border-left: 10px solid #dcdcda;
+  border-left: 10px solid #d2dee1;
   border-top: 5px solid transparent;
   border-bottom: 5px solid transparent;
 }
-.lor-flow__msg--back::before { left: 8px; right: 0; background: linear-gradient(270deg, rgba(220, 220, 218, 0), #dcdcda 35%); }
-.lor-flow__msg--back::after { right: auto; left: 0; border-left: 0; border-right: 10px solid #dcdcda; }
-html[data-theme="dark"] .lor-flow__msg { color: #8a8a87; }
+.lor-flow__msg--back::before { left: 8px; right: 0; background: linear-gradient(270deg, rgba(198, 213, 217, 0), #c6d5d9 35%); }
+.lor-flow__msg--back::after { right: auto; left: 0; border-left: 0; border-right: 10px solid #d2dee1; }
 /* Dark mode: arrows recede instead of glowing. */
 html[data-theme="dark"] .lor-flow__msg::before { background: linear-gradient(90deg, rgba(74, 74, 74, 0), #4a4a4a 35%); }
 html[data-theme="dark"] .lor-flow__msg--back::before { background: linear-gradient(270deg, rgba(74, 74, 74, 0), #4a4a4a 35%); }
@@ -899,3 +899,14 @@ html[data-theme="dark"] .lor-story__tab.is-active { background: #2a2a2a; }
 
 /* Space below the divider matches the 72px above it. */
 .lor-rule + .lor-final { padding-top: 72px; }
+
+/* Wider diagram/visual column in the scrolling section. */
+@media (min-width: 861px) {
+  /* Same 48px live-area inset as the video sections above. */
+  .lor-block.lor-story { width: 1315px; padding-left: 48px; padding-right: 48px; }
+  .lor-story__stage { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px 56px; }
+}
+
+/* Diagram columns 15% narrower and twice as close (gap 20px -> 10px):
+   width = 3 x 0.85 x (W - 40) / 3 + 2 x 10 = 85% - 14px. */
+
