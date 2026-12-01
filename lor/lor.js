@@ -204,6 +204,27 @@
   }, { threshold: 0.5 }).observe(flow);
 })();
 
+// On narrow screens, shrink the diagram as a whole (keeping its proportions)
+// instead of squeezing its columns until labels and arrows collide.
+(function () {
+  var flow = document.querySelector(".lor-flow");
+  if (!flow) return;
+  var DESIGN = 520;
+  function fit() {
+    flow.style.width = flow.style.transform = flow.style.marginBottom = "";
+    var avail = flow.parentElement.clientWidth;
+    if (!avail || avail >= DESIGN) return;
+    var scale = avail / DESIGN;
+    flow.style.width = DESIGN + "px";
+    flow.style.transformOrigin = "top left";
+    flow.style.transform = "scale(" + scale + ")";
+    flow.style.marginBottom = Math.round(flow.offsetHeight * (scale - 1)) + "px";
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  fit();
+})();
+
 // Model picker: filter the snapshot list as you type.
 (function () {
   var picker = document.querySelector(".lor-picker");

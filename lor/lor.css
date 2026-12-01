@@ -520,7 +520,10 @@ html[data-theme="dark"] .lor-compute { --pre: repeating-linear-gradient(135deg, 
   margin: 0;
   color: var(--ink);
 }
-.lor-final .lor-intro__actions { margin-top: 28px; }
+/* "Get Lor" has no descenders, so its line box adds ~11px of empty space
+   below the letters; 19px makes the visible gap match the 30px icon-to-button
+   gap at the top of the page. */
+.lor-final .lor-intro__actions { margin-top: 19px; }
 .lor-final__icon { margin: 0 auto 30px; }
 .lor-access,
 .lor-final__note {
@@ -910,3 +913,9 @@ html[data-theme="dark"] .lor-story__tab.is-active { background: #2a2a2a; }
 /* Diagram columns 15% narrower and twice as close (gap 20px -> 10px):
    width = 3 x 0.85 x (W - 40) / 3 + 2 x 10 = 85% - 14px. */
 
+
+/* Line breaks that only apply on wider screens. */
+@media (max-width: 860px) { .lor-br-desktop { display: none; } }
+
+/* Phones: no room reserved for the (hidden) dots. */
+@media (max-width: 860px) { .lor-block.lor-story { padding-right: 22px; } .lor-story__stage { padding-right: 0; } }
