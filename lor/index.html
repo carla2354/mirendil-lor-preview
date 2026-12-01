@@ -33,7 +33,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="/mirendil-lor-preview/styles.css?v=105" />
-  <link rel="stylesheet" href="/mirendil-lor-preview/lor/lor.css?v=110" />
+  <link rel="stylesheet" href="/mirendil-lor-preview/lor/lor.css?v=113" />
 </head>
 <body>
   <div class="app app--top">
@@ -48,9 +48,6 @@
       </button>
 
       <nav class="nav" id="primary-nav" aria-label="Primary">
-        <a class="nav__item" href="/mirendil-lor-preview/news/introducing-fern/">
-          <span class="nav__num">1.0</span><span class="nav__label">Fern</span>
-        </a>
         <a class="nav__item" href="/mirendil-lor-preview/lor/" aria-current="page">
           <span class="nav__num">2.0</span><span class="nav__label">Lor</span>
         </a>
@@ -99,7 +96,7 @@
           <a class="btn btn--pill lor-btn" href="https://lor.mirendil.dev/docs/" target="_blank" rel="noopener">Read documentation</a>
           <a class="btn btn--pill lor-btn lor-btn--solid" href="https://lor.mirendil.dev/download" target="_blank" rel="noopener">Download for Mac</a>
         </div>
-        <p class="lor-access"><a href="/mirendil-lor-preview/lor-beta/">Join the private beta waitlist</a></p>
+        <p class="lor-access"><a href="mailto:contact@mirendil.com">Contact us</a></p>
       </section>
 
       <!-- Feature modules: copy paired with its recording. -->
@@ -110,7 +107,7 @@
           <p class="lor-duo__lede">An agent can split one job across dozens of agents, and hundreds across your projects. Follow every agent&rsquo;s progress and stop any of them at any time.</p>
         </div>
         <figure class="lor-demo__media">
-          <video class="lor-demo__video" src="/mirendil-lor-preview/assets/news/meet-lor/many-agents.mp4" controls muted loop playsinline preload="metadata" aria-label="Lor fanning out one subagent per PyTorch pull request, with the subagents panel listing each one in progress"></video>
+          <video class="lor-demo__video" width="2440" height="1440" src="/mirendil-lor-preview/assets/news/meet-lor/many-agents.mp4" controls muted loop playsinline preload="metadata" aria-label="Lor fanning out one subagent per PyTorch pull request, with the subagents panel listing each one in progress"></video>
           <figcaption class="lor-demo__caption">Example: 100 PyTorch pull requests &middot; 102 agents, averaging 8 minutes each</figcaption>
         </figure>
       </section>
@@ -121,7 +118,7 @@
           <p class="lor-duo__lede">Agents request GPU nodes, set them up, run the experiment, and release them when the results are in. No cloud account, no setup.</p>
         </div>
         <figure class="lor-demo__media">
-          <video class="lor-demo__video" src="/mirendil-lor-preview/assets/news/meet-lor/compute.mp4" controls muted loop playsinline preload="metadata" aria-label="An agent in Lor planning a KernelBench run for Fern, then starting it on a node of 8 H100s"></video>
+          <video class="lor-demo__video" width="1740" height="1080" src="/mirendil-lor-preview/assets/news/meet-lor/compute.mp4" controls muted loop playsinline preload="metadata" aria-label="An agent in Lor planning a KernelBench run for Fern, then starting it on a node of 8 H100s"></video>
           <figcaption class="lor-demo__caption">Example: KernelBench evaluation planned and started on 8 H100s</figcaption>
         </figure>
       </section>
@@ -132,7 +129,7 @@
           <p class="lor-duo__lede">In one overnight run, agents found security bugs in LiteLLM and fixed them by morning. Pick an always-on machine and closing your laptop stops nothing.</p>
         </div>
         <figure class="lor-demo__media">
-          <video class="lor-demo__video" src="/mirendil-lor-preview/assets/news/meet-lor/long-work.mp4" controls muted loop playsinline preload="metadata" aria-label="An agent in Lor working through 14 security findings in LiteLLM one at a time, adding a fix task for each"></video>
+          <video class="lor-demo__video" width="1828" height="1080" src="/mirendil-lor-preview/assets/news/meet-lor/long-work.mp4" controls muted loop playsinline preload="metadata" aria-label="An agent in Lor working through 14 security findings in LiteLLM one at a time, adding a fix task for each"></video>
           <figcaption class="lor-demo__caption">Example: Overnight LiteLLM run &middot; 14 security findings fixed by morning</figcaption>
         </figure>
       </section>
@@ -283,6 +280,7 @@
       <!-- Connectors -->
       <section class="lor-block lor-connect" aria-labelledby="lor-conns-title">
         <h2 class="lor-block__title" id="lor-conns-title">Connect once, use it in every chat</h2>
+        <p class="lor-section-note lor-prompts__hint">Automations can start a chat on a schedule or when a connected app sends an event.</p>
         <div class="lor-conns">
           <div class="lor-conn"><svg class="lor-conn__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="lor-conn__name">GitHub</span><span class="lor-conn__desc">Repositories, issues and pull requests</span></div>
           <div class="lor-conn"><svg class="lor-conn__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg><span class="lor-conn__name">Linear</span><span class="lor-conn__desc">Issues and projects</span></div>
@@ -297,66 +295,8 @@
           <div class="lor-conn"><svg class="lor-conn__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4.8C9.9 3.4 7.2 2.8 3.6 2.8c-.5 0-.9.4-.9.9v13.5c0 .5.4.9.9.9 3.3 0 5.8.6 7.5 1.9.3.2.6.3.9.3s.6-.1.9-.3c1.7-1.3 4.2-1.9 7.5-1.9.5 0 .9-.4.9-.9V3.7c0-.5-.4-.9-.9-.9-3.6 0-6.3.6-8.4 2zm-1 12.9c-1.7-1-3.9-1.5-6.5-1.6V4.6c2.9.1 5.1.7 6.5 1.8zm8.5-1.6c-2.6.1-4.8.6-6.5 1.6V6.4c1.4-1.1 3.6-1.7 6.5-1.8z"/></svg><span class="lor-conn__name">DeepWiki</span><span class="lor-conn__desc">Docs for public GitHub repos</span></div>
           <div class="lor-conn"><svg class="lor-conn__logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><span class="lor-conn__name">Any MCP server</span><span class="lor-conn__desc">Add your own tools</span></div>
         </div>
-        <p class="lor-section-note">Automations can start a chat on a schedule or when a connected app sends an event.</p>
       </section>
 
-
-      <!-- Recent posts -->
-      <section class="latest" aria-labelledby="latest-label">
-        <p class="latest__label" id="latest-label">Latest from Mirendil</p>
-
-        <a class="latest__item" href="/mirendil-lor-preview/news/series-a/">
-          <span class="latest__body">
-            <span class="latest__title">Mirendil Raises $1B to Democratize Frontier AI R&amp;D</span>
-            <span class="latest__desc">
-              Our Series A, led by Kleiner Perkins and Clearlake Capital, lets us go further toward
-              putting frontier AI R&amp;D within reach of every scientist and engineer.
-            </span>
-          </span>
-          <span class="latest__arrow">
-            <img src="/mirendil-lor-preview/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true" />
-          </span>
-        </a>
-
-        <a class="latest__item" href="/mirendil-lor-preview/news/meet-lor/">
-          <span class="latest__body">
-            <span class="latest__title">Meet Lor</span>
-            <span class="latest__desc">
-              We&rsquo;re building Lor to do the work of an entire AI lab. Its agents write code,
-              run experiments, and iterate on the results for days. Now in private beta.
-            </span>
-          </span>
-          <span class="latest__arrow">
-            <img src="/mirendil-lor-preview/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true" />
-          </span>
-        </a>
-
-        <a class="latest__item" href="/mirendil-lor-preview/news/introducing-fern/">
-          <span class="latest__body">
-            <span class="latest__title">Introducing Fern</span>
-            <span class="latest__desc">
-              Fern is Mirendil&rsquo;s first model. It is pretrained from scratch and supports a
-              context window of up to 10M tokens.
-            </span>
-          </span>
-          <span class="latest__arrow">
-            <img src="/mirendil-lor-preview/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true" />
-          </span>
-        </a>
-
-        <a class="latest__item" href="/mirendil-lor-preview/news/pretraining-at-scale-without-a-pretraining-team/">
-          <span class="latest__body">
-            <span class="latest__title">Pretraining at scale without a pretraining team</span>
-            <span class="latest__desc">
-              Our first pretrained model, built by one researcher working with agents in 3.5 months,
-              with less than $10M in compute.
-            </span>
-          </span>
-          <span class="latest__arrow">
-            <img src="/mirendil-lor-preview/assets/icons/arrow-right.svg" width="16" height="16" alt="" aria-hidden="true" />
-          </span>
-        </a>
-      </section>
 
       <!-- Final call to action -->
       <div class="lor-rule" aria-hidden="true"></div>
@@ -376,8 +316,7 @@
         <div class="actions actions--center lor-intro__actions">
           <a class="btn btn--pill lor-btn lor-btn--solid" href="https://lor.mirendil.dev/download" target="_blank" rel="noopener">Download for Mac</a>
         </div>
-        <p class="lor-access"><a href="/mirendil-lor-preview/lor-beta/">Join the private beta waitlist</a></p>
-        <p class="lor-final__note">Also on Linux, the web, and iPhone and iPad.</p>
+        <p class="lor-final__note">Also on Linux and web</p>
       </section>
 
       <!-- Footer -->

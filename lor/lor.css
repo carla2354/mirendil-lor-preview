@@ -625,8 +625,8 @@ html[data-theme="dark"] .lor-demos {
 .lor-demo.lor-duo--flip > .lor-duo__text { grid-column: 2; justify-self: end; }
 .lor-demo.lor-duo--flip > .lor-demo__media { grid-column: 1; }
 @media (max-width: 860px) {
-  .lor-demo, .lor-demo.lor-duo--flip { grid-template-columns: minmax(0, 1fr); padding-left: 44px; padding-right: 44px; }
-  .lor-demo > .lor-duo__text { justify-self: end; }
+  .lor-demos > .lor-demo, .lor-demos > .lor-demo.lor-duo--flip { grid-template-columns: minmax(0, 1fr); padding-left: 44px; padding-right: 44px; }
+  .lor-demos > .lor-demo > .lor-duo__text { justify-self: start; width: 100%; }
   .lor-demo > .lor-duo__text,
   .lor-demo > .lor-demo__media,
   .lor-demo.lor-duo--flip > .lor-duo__text,
@@ -635,8 +635,10 @@ html[data-theme="dark"] .lor-demos {
 .lor-demo__video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9.45;
-  object-fit: contain;
+  /* Each frame takes its recording's own shape (from the width/height
+     attributes), so there are no letterbox bars beside the video. */
+  height: auto;
+  object-fit: cover;
   border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
   border-radius: 12px;
   background: var(--bg);
@@ -896,3 +898,6 @@ html[data-theme="dark"] .lor-story__tab.is-active { background: #2a2a2a; }
 .lor-block.lor-story { padding-top: 33px; padding-right: 40px; }
 .lor-story + .lor-handoff { margin-top: 66px; }
 @media (max-width: 860px) { .lor-block.lor-story { padding-top: 80px; } .lor-story + .lor-handoff { margin-top: 80px; } }
+
+/* Space below the divider matches the 72px above it. */
+.lor-rule + .lor-final { padding-top: 72px; }
