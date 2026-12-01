@@ -115,12 +115,28 @@
     held = false;
     root.classList.remove("lor-hold");
   }
+  // Only wheel, touch and keyboard scrolling may be held. Dragging the
+  // scrollbar (or jumping via links) passes straight through, so it can
+  // never get stuck on this section in either direction.
+  var lastInputAt = 0;
+  function noteInput() { lastInputAt = Date.now(); }
+  window.addEventListener("wheel", noteInput, { passive: true, capture: true });
+  window.addEventListener("touchmove", noteInput, { passive: true, capture: true });
+  window.addEventListener("keydown", noteInput, { capture: true });
+
   // Native scrolling until the scene's center crosses the viewport center.
   window.addEventListener("scroll", function () {
     var y = scrollY, dir = y - lastY;
     lastY = y;
     if (stacked.matches || held) return;
     var c = centerY();
+    if (Date.now() - lastInputAt > 250) {
+      // Scrollbar drag: no hold; show the pair that matches the position.
+      var pass = y < c ? 0 : last;
+      if (pass !== active) { active = pass; render(); }
+      rearmed = Math.abs(y - c) > 60;
+      return;
+    }
     if (!rearmed) { if (Math.abs(y - c) > 60) rearmed = true; return; }
     if (dir > 0 && active < last && y >= c && y - dir < c) hold(c);
     else if (dir < 0 && active > 0 && y <= c && y - dir > c) hold(c);
