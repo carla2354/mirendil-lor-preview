@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/mirendil-lor-preview/assets/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/mirendil-lor-preview/assets/favicon-16.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/mirendil-lor-preview/assets/icon-192.png?v=1" />
+  <link rel="apple-touch-icon" href="/mirendil-lor-preview/assets/apple-touch-icon.png?v=1" />
+
+  <meta name="robots" content="noindex" />
+  <title>Join the Lor waitlist — Mirendil</title>
+  <meta name="description" content="Join the waitlist for the Lor private beta." />
+
+  <!-- Link preview (Open Graph / Twitter) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mirendil" />
+  <meta property="og:title" content="Join the Lor waitlist — Mirendil" />
+  <meta property="og:description" content="Join the waitlist for the Lor private beta." />
+  <meta property="og:url" content="https://mirendil.com/lor-beta/" />
+  <meta property="og:image" content="https://mirendil.com/assets/preview-default.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mirendil" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Join the Lor waitlist — Mirendil" />
+  <meta name="twitter:description" content="Join the waitlist for the Lor private beta." />
+  <meta name="twitter:image" content="https://mirendil.com/assets/preview-default.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/mirendil-lor-preview/styles.css?v=105" />
+  <style>
+    /* Lor beta page: Tally form embedded on the site (same layout as /early-access/) */
+    .access { width: 720px; max-width: 100%; margin: 0 auto; padding: 96px 24px 88px; box-sizing: border-box; }
+    /* Title: left-aligned on the same column and 8px inset as the intro and form */
+    .access .section__title { text-align: left; width: var(--content-w); max-width: 100%; margin-left: auto; margin-right: auto; padding: 0 8px; box-sizing: border-box; }
+    /* Tally pads its frame 8px on each side, so its fields are 16px narrower than the column.
+       Inset the intro by the same 8px so its edges line up with the fields. */
+    .access .careers__intro { text-align: left; width: var(--content-w); max-width: 100%; margin: 24px auto 0; padding: 0 8px; box-sizing: border-box; }
+    .access__form { width: var(--content-w); max-width: 100%; margin: 24px auto 0; overflow: hidden; }
+    /* Tally leaves ~36px of empty space at the top of its frame even with the title hidden.
+       Pull the frame up 28px inside the clipped wrapper so the first question sits close to the intro. */
+    .access__form iframe { display: block; width: 100%; border: 0; margin-top: -28px; }
+    /* Dark mode: Tally can't see the site's Mode toggle (the form is on Tally's domain), and the form is
+       black-on-white. Invert the frame so it becomes light-on-dark; hue-rotate keeps any colours natural. */
+    html[data-theme="dark"] .access__form iframe { filter: invert(1) hue-rotate(180deg); }
+    .access__fallback { font-family: var(--sans); font-size: 13px; font-weight: 300; line-height: 1.55; color: var(--muted-2); margin: 12px 0 0; }
+    .access__fallback a { color: var(--ink); text-underline-offset: 3px; }
+    .access__fallback[hidden] { display: none; }
+    @media (max-width: 860px) { .access { padding: 56px 22px 64px; } }
+  </style>
+</head>
+<body>
+  <div class="app app--top">
+    <!-- ── Top bar (logo left, menu right) ─────────────────────── -->
+    <header class="sidebar sidebar--top">
+      <a class="brand" href="/mirendil-lor-preview/" aria-label="Mirendil home">
+        <img class="mark" src="/mirendil-lor-preview/assets/logo-hero.png?v=3" alt="Mirendil" />
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__lines" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a class="nav__item" href="/mirendil-lor-preview/news/introducing-fern/">
+          <span class="nav__num">1.0</span><span class="nav__label">Fern</span>
+        </a>
+        <a class="nav__item" href="/mirendil-lor-preview/lor/">
+          <span class="nav__num">2.0</span><span class="nav__label">Lor</span>
+        </a>
+        <a class="nav__item" href="/mirendil-lor-preview/careers/">
+          <span class="nav__num">3.0</span><span class="nav__label">Join us</span>
+        </a>
+        <a class="nav__item" href="/mirendil-lor-preview/news/">
+          <span class="nav__num">4.0</span><span class="nav__label">News</span>
+        </a>
+        <a class="nav__item" href="/mirendil-lor-preview/about/">
+          <span class="nav__num">5.0</span><span class="nav__label">About us</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="mode" id="mode-toggle" type="button" aria-pressed="false">
+          <span class="mode__label">Mode</span>
+          <span class="mode__icon" aria-hidden="true">&#9680;</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="top">
+      <section class="access">
+        <a class="back" href="/mirendil-lor-preview/news/meet-lor/" aria-label="Back to Meet Lor">&#8592;</a>
+        <h1 class="section__title section__title--center">Join the Lor waitlist</h1>
+        <p class="careers__intro">
+          Lor is in private beta. We&rsquo;re letting people in in small groups and working closely with each one.
+          Tell us a little about what you&rsquo;d build, and we&rsquo;ll be in touch.
+        </p>
+
+        <div class="access__form">
+          <!-- Tally form https://tally.so/r/BEE1d1: transparent, no Tally title, left-aligned, auto height -->
+          <iframe data-tally-src="https://tally.so/embed/BEE1d1?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+                  loading="lazy" width="100%" height="300" frameborder="0" marginheight="0" marginwidth="0" title="Join the Lor waitlist"></iframe>
+          <p class="access__fallback" id="tally-fallback" hidden>
+            The form didn&rsquo;t load here (a content blocker can stop it).
+            <a href="https://tally.so/r/BEE1d1" target="_blank" rel="noopener">Open the form in a new tab</a>
+            or email <a href="mailto:contact@mirendil.com?subject=Lor%20beta%20waitlist">contact@mirendil.com</a>.
+          </p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer__right">
+          <a href="mailto:contact@mirendil.com">Contact</a>
+          <a href="https://x.com/mirendil" target="_blank" rel="noopener">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/mirendil/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/mirendil-lor-preview/script.js?v=29"></script>
+  <script>
+    window.addEventListener('message', function (e) { if (typeof e.data === 'string' && e.data.indexOf('Tally.') !== -1) window.__tallyReady = true; });
+    setTimeout(function () { if (!window.__tallyReady) { var f = document.getElementById('tally-fallback'); if (f) f.hidden = false; } }, 8000);
+  </script>
+  <script src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script>
+</body>
+</html>
