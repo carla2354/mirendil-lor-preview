@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-K29H69GX');</script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=1" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8PFYYFMR3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F8PFYYFMR3');
+  </script>
+
+  <title>Pretraining at scale without a pretraining team — Mirendil</title>
+  <meta name="description" content="Mirendil-Base: a competitive coding model pretrained by one researcher, working with agents, in 3.5 months with less than $10M in compute." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Pretraining at scale without a pretraining team" />
+  <meta property="og:description" content="Mirendil-Base: a competitive coding model pretrained by one researcher, working with agents, in 3.5 months with less than $10M in compute." />
+  <meta property="og:url" content="https://mirendil.com/news/pretraining-at-scale-without-a-pretraining-team/" />
+  <meta property="og:image" content="https://mirendil.com/assets/news/pretraining-at-scale-without-a-pretraining-team-og.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css?v=113" />
+  <link rel="stylesheet" href="/news/pretraining-at-scale-without-a-pretraining-team/post.css?v=2" />
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K29H69GX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <div class="app app--top">
+    <!-- ── Top bar (logo left, menu right) ─────────────────────── -->
+    <header class="sidebar sidebar--top">
+      <a class="brand" href="/" aria-label="Mirendil home">
+        <img class="mark" src="/assets/logo-hero.png?v=3" alt="Mirendil" />
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__lines" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a class="nav__item" href="/lor/">
+          <span class="nav__num">2.0</span><span class="nav__label">Lor</span>
+        </a>
+        <a class="nav__item" href="/careers/">
+          <span class="nav__num">3.0</span><span class="nav__label">Join us</span>
+        </a>
+        <a class="nav__item is-active" href="/news/">
+          <span class="nav__num">4.0</span><span class="nav__label">News</span>
+        </a>
+        <a class="nav__item" href="/about/">
+          <span class="nav__num">5.0</span><span class="nav__label">About us</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="mode" id="mode-toggle" type="button" aria-pressed="false">
+          <span class="mode__label">Mode</span>
+          <span class="mode__icon" aria-hidden="true">&#9680;</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Main ────────────────────────────────────────────────── -->
+    <main class="main" id="top">
+      <article class="news-article">
+        <a class="back" href="/news/" aria-label="Back to News">&#8592;</a>
+
+        <p class="section__num section__num--center">4.3</p>
+        <h1 class="section__title section__title--center">
+          Pretraining at scale without a pretraining team
+        </h1>
+
+        <div class="hero-media" role="img" aria-label="One researcher, 3.5 months, less than $10M in compute">
+          <ul class="hero-stats">
+            <li>
+              <span class="hero-stat__value">1</span>
+              <span class="hero-stat__label">Researcher</span>
+            </li>
+            <li>
+              <span class="hero-stat__value">3.5</span>
+              <span class="hero-stat__label">Months</span>
+            </li>
+            <li>
+              <span class="hero-stat__value">&lt;$10M</span>
+              <span class="hero-stat__label">Compute</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="news-article__body prose">
+          <p class="news-article__meta">
+            Published: October 21, 2026, 9:00&nbsp;am PT
+          </p>
+
+          <p>
+            Mirendil exists to help scientists, engineers and small teams take on their most
+            ambitious problems with AI. We build models and tools to speed up our own research,
+            and plan to make those same tools available to anyone working on hard problems in
+            their own field.
+          </p>
+          <p>
+            For most of the past decade, pretraining a competitive foundation model has taken a
+            dedicated team: dozens of specialists at open-model efforts, and hundreds at frontier
+            labs. Some research what the model should look like and how to scale it well. Some
+            gather and clean the trillions of tokens it learns from. Others optimize and keep
+            running the thousands of chips it trains on, and at the largest labs now, hundreds of
+            thousands.
+          </p>
+          <p>
+            This year, that started to change. As AI capabilities have advanced, agents have taken
+            on a growing share of the work of building the next generation of AI inside frontier
+            labs. Both
+            <a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development" target="_blank" rel="noopener">Anthropic</a>
+            and
+            <a href="https://openai.com/index/research-acceleration-view-inside-openai/" target="_blank" rel="noopener">OpenAI</a>
+            have published internal measurements showing this shift accelerating in recent months.
+            We wanted to push this to its extreme: could one researcher, working with agents,
+            pretrain a competitive coding model?
+          </p>
+          <p>
+            Mirendil-Base is the result of this experiment. Our first pretrained model was built by
+            one researcher in 3.5 months, with less than $10M in compute. This includes all the
+            research and small-scale experiments it took to get there, as well as the final training
+            run. That figure is all-in: it includes the agents&rsquo; token spend and data
+            processing, and there was no distillation and we did not purchase or license any
+            additional data. AI agents wrote over 99% of the code, ran experiments and diagnosed
+            failures, while the researcher decided what to try and what to trust, and intervened
+            when needed.
+          </p>
+          <p>
+            To run this as a clean experiment, we intentionally decided to write all the code from
+            scratch on top of standard libraries like PyTorch and JAX, and the model learned only
+            from organic, publicly available data.
+          </p>
+          <p>
+            This post covers what the model can do and the broader implications of our result.
+          </p>
+
+          <h2>What we built</h2>
+          <p>
+            Mirendil-Base is the first in a series of coding-specialized models, designed to perform
+            especially well on the coding work done inside a frontier AI lab. The general skills
+            needed here underpin most of the software work in AI research, from implementing
+            experiments to debugging training code.
+          </p>
+          <p>
+            <strong>Built from scratch.</strong> The project started from an empty repository. The
+            researcher and the agents built the training infrastructure, the model architecture,
+            the training algorithm and the data pipelines themselves, building only on generic
+            libraries like PyTorch, JAX and a handful of others, and using popular open-source
+            projects as references.
+          </p>
+          <p>
+            <strong>Trained only on public data.</strong> All of the training data came from GitHub
+            and other publicly available code, web pages and public datasets. We did not purchase
+            or license any additional data and used no distillation or synthetic data for this
+            experiment.
+          </p>
+          <p>
+            <strong>Efficient by design.</strong> We got significant efficiency gains from an
+            improved architecture, advanced tuning of the data mixture along with other data
+            improvements, and kernel optimization. Each of these is work a pretraining team would
+            normally split across specialists; here the researcher and the agents did all three.
+          </p>
+          <p>
+            <strong>Scales well.</strong> The recipe holds up as the models get bigger. For
+            reference, Mirendil-Base is in the 100B&ndash;500B parameter range, Mirendil-Base-Large
+            in the 500B&ndash;2T range, and Mirendil-Base-XL in the 2T&ndash;10T range.
+            Mirendil-Base-Large is about 80% of the way through training, and its improvement over
+            Mirendil-Base so far is in line with our scaling trends. Mirendil-Base-XL is about 19%
+            of the way through and already close to Large&rsquo;s current score (Fig. 1).
+          </p>
+
+          <figure class="fig" id="fig1">
+            <div class="fig__card">
+              <div class="fig__head">
+                <span class="fig__num">Fig. 1</span>
+              </div>
+              <p class="fig__sub">
+                Cross-entropy in bits per byte on held-out code from Mirendil repositories. Lower is
+                better. Bits per byte is the model&rsquo;s loss per byte of text, so models with
+                different tokenizers can be compared fairly. Note that Kimi-K3, GLM-5.3 and Inkling
+                are post-trained models, which generally score slightly worse on bits per byte than
+                their base versions. Mirendil-Base-Large and Mirendil-Base-XL (hatched) are still in
+                training, about 80% and 19% of the way through respectively.
+              </p>
+              <div class="fig__plot" data-chart="fig1"></div>
+              <p class="fig__note">
+                Sizes of the comparison models, total / active parameters: Kimi-K3 2.8T / 104B,
+                Nemotron-550B-Base 550B / 55B, GLM-5.3 753B / 40B, DeepSeek-V4-Pro-Base 1.6T / 49B,
+                Inkling 975B / 41B. All five are mixture-of-experts models.
+              </p>
+            </div>
+          </figure>
+
+          <p>
+            Figure 1 shows how Mirendil-Base compares with five strong coding models: Kimi-K3,
+            GLM-5.3, Nemotron-550B-Base, DeepSeek-V4-Pro-Base and Inkling on the task of predicting
+            held-out code from our repositories.
+          </p>
+
+          <figure class="fig" id="fig2">
+            <div class="fig__head">
+              <span class="fig__num">Fig. 2</span>
+            </div>
+            <p class="fig__sub">
+              Cross-entropy in bits per byte on seven external repositories published after the
+              models were trained. Lower is better, and the best score in each row is in bold.
+              Kimi-K3 and GLM-5.3 are post-trained models, which generally score slightly worse on
+              bits per byte than their base versions.
+            </p>
+            <div class="vt-wrap">
+              <table class="vt">
+                <thead>
+                  <tr>
+                    <th scope="col">Repository</th>
+                    <th scope="col">Kimi-K3</th>
+                    <th scope="col" class="is-ours">
+                      <span class="vt__long">Mirendil-Base</span><span class="vt__short">Mirendil</span>
+                    </th>
+                    <th scope="col">
+                      <span class="vt__long">Nemotron-550B-Base</span><span class="vt__short">Nemotron</span>
+                    </th>
+                    <th scope="col">GLM-5.3</th>
+                    <th scope="col">
+                      <span class="vt__long">DeepSeek-V4-Pro-Base</span><span class="vt__short">DeepSeek</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">codex-sec</th>
+                    <td class="is-best">0.200</td>
+                    <td class="is-ours">0.228</td>
+                    <td>0.241</td>
+                    <td>0.247</td>
+                    <td>0.245</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">grok-build</th>
+                    <td class="is-best">0.183</td>
+                    <td class="is-ours">0.210</td>
+                    <td>0.220</td>
+                    <td>0.220</td>
+                    <td>0.225</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">openworker</th>
+                    <td class="is-best">0.229</td>
+                    <td class="is-ours">0.268</td>
+                    <td>0.296</td>
+                    <td>0.287</td>
+                    <td>0.304</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">json-render</th>
+                    <td class="is-best">0.127</td>
+                    <td class="is-ours is-best">0.127</td>
+                    <td>0.185</td>
+                    <td>0.181</td>
+                    <td>0.173</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">native</th>
+                    <td class="is-best">0.210</td>
+                    <td class="is-ours">0.257</td>
+                    <td>0.263</td>
+                    <td>0.257</td>
+                    <td>0.263</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">scriptc</th>
+                    <td class="is-best">0.203</td>
+                    <td class="is-ours">0.219</td>
+                    <td>0.274</td>
+                    <td>0.252</td>
+                    <td>0.228</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">anydoc</th>
+                    <td class="is-best">0.200</td>
+                    <td class="is-ours">0.246</td>
+                    <td>0.251</td>
+                    <td>0.250</td>
+                    <td>0.261</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Average</th>
+                    <td class="is-best">0.193</td>
+                    <td class="is-ours">0.222</td>
+                    <td>0.247</td>
+                    <td>0.242</td>
+                    <td>0.243</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </figure>
+
+          <h2>What this could mean</h2>
+          <p>
+            Until recently, the bottleneck in pretraining a competitive model was people: a team of
+            specialists that took years to build. Mirendil-Base is our first evidence that this is
+            changing: what was once only possible with a large research organization is now
+            possible with a single researcher. When agents do most of the hands-on work, the
+            bottleneck moves to compute, to data, and to the judgment of whoever is directing the
+            agents. Here is what we think follows.
+          </p>
+          <p>
+            <strong>Empowering more people to build AI.</strong> Mirendil-Base was built by an
+            experienced researcher using today&rsquo;s general-purpose tools. As those tools
+            improve, and as we build ones made for this work, we expect the same to become possible
+            for teams whose deep expertise is in their own field rather than in pretraining: a
+            chip-design team, a robotics lab or a hospital training a model on its own data, for
+            its own questions. Today most organizations rent a general model and adapt it at the
+            edges. Base models, and the systems built around them, would then stop being something
+            only a few labs can make, and become much more accessible.
+          </p>
+          <p>
+            <strong>New ways to scale organizations with compute.</strong> Traditionally,
+            organizations have scaled their output by hiring. Compute adds another axis of scaling
+            in terms of amplifying humans much further. When agents do most of the hands-on work, a
+            team can take on more by adding compute. Ambition per person goes up: projects that
+            once needed an institution can start with a small team, and as compute gets cheaper and
+            more powerful, more people will be able to attempt them.
+          </p>
+          <p>
+            <strong>Increasing leverage.</strong> As agents take on more of the work, a
+            researcher&rsquo;s day will look less like doing the work and more like leading a small
+            lab: setting the research direction, designing the experiments worth running, and
+            deciding which ideas deserve to be pushed further. Agents can already carry multi-day
+            pieces of work from start to finish, and they are starting to help with research taste
+            too: proposing directions and judging how to spend scarce compute, which was thought
+            out of reach for AI as recently as last year.
+          </p>
+          <p>
+            <strong>The loop is starting to close.</strong> Mirendil-Base didn&rsquo;t build itself
+            autonomously; a person with expertise built it with AI tools. But the extent to which
+            these tools help with AI development has increased dramatically over the last year. Our
+            next model will be built partly by Mirendil models, and every model that gets better at
+            building AI makes the next one cheaper and faster to build. We don&rsquo;t think we have
+            reached fully autonomous recursive self-improvement yet, but we are closer than we have
+            ever been.
+          </p>
+
+          <h2>What&rsquo;s next</h2>
+          <p>
+            We have started post-training Mirendil-Base and will share more updates soon.
+          </p>
+          <p>
+            Mirendil-Base is the smallest model in this family. Mirendil-Base-Large and
+            Mirendil-Base-XL, a frontier-class model, are both still in training, and we will share
+            updates on both.
+          </p>
+          <p>
+            If you&rsquo;re interested in our work or would like to build with Mirendil, we&rsquo;d
+            like to hear from you:
+            <a href="mailto:contact@mirendil.com">contact@mirendil.com</a>.
+          </p>
+        </div>
+      </article>
+
+      <footer class="footer">
+        <div class="footer__right">
+          <a href="mailto:contact@mirendil.com">Contact</a>
+          <a href="https://x.com/mirendil" target="_blank" rel="noopener">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/mirendil/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip"></div>
+
+  <script src="/script.js?v=29"></script>
+  <script src="/news/pretraining-at-scale-without-a-pretraining-team/post.js?v=3"></script>
+</body>
+</html>

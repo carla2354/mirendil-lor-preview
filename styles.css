@@ -1,0 +1,989 @@
+/* ── Self-hosted Inter (so the UI never falls back to a system sans) ── */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 200;
+  font-display: block;
+  src: url("fonts/inter-latin-200-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url("fonts/inter-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/geist-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/geist-mono-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  --bg: #ffffff;
+  --ink: #0c0c0c;
+  --ink-soft: #1b1b1b;
+  --muted: #b3b3b0;
+  --muted-2: #8d8d8a;
+  --line: #ececea;
+  --solid: #111111;
+  --solid-ink: #ffffff;
+  --fill: #ecebe7;
+  --sidebar-w: 232px;
+  --content-w: 600px;
+  --gutter: 96px;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html[data-theme="dark"] {
+  --bg: #0d0d0d;
+  --ink: #f4f4f1;
+  --ink-soft: #d8d8d4;
+  --muted: #5c5c59;
+  --muted-2: #777774;
+  --line: #1f1f1f;
+  --solid: #f4f4f1;
+  --solid-ink: #0d0d0d;
+  --fill: #1b1b1b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; }
+
+.app { display: flex; min-height: 100vh; }
+
+/* ── Sidebar ──────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  padding: 64px 22px 22px;
+  z-index: 10;
+}
+
+.brand { display: block; line-height: 0; }
+.mark { width: 168px; height: auto; display: block; }
+
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.nav-toggle__lines,
+.nav-toggle__lines::before,
+.nav-toggle__lines::after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.nav-toggle__lines { position: relative; }
+.nav-toggle__lines::before { position: absolute; top: -7px; left: 0; }
+.nav-toggle__lines::after { position: absolute; top: 7px; left: 0; }
+.sidebar.is-open .nav-toggle__lines { background: transparent; }
+.sidebar.is-open .nav-toggle__lines::before { transform: translateY(7px) rotate(45deg); }
+.sidebar.is-open .nav-toggle__lines::after { transform: translateY(-7px) rotate(-45deg); }
+/* Logo is black on transparent; flip to white in dark mode */
+html[data-theme="dark"] .mark,
+html[data-theme="dark"] .hero__mark { filter: invert(1); }
+
+.nav {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.nav__item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.1px;
+  color: var(--ink);
+  transition: background 0.15s ease;
+}
+.nav__item:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.nav__item.is-active { background: var(--fill); }
+.nav__num {
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  min-width: 20px;
+}
+
+.sidebar__footer { margin-top: auto; }
+.mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ink);
+  transition: background 0.15s ease;
+}
+.mode:hover { background: var(--fill); }
+.mode__icon { font-size: 12px; line-height: 1; }
+
+/* ── Main ─────────────────────────────────────────────────────── */
+.main {
+  margin-left: 0;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: var(--content-w);
+  max-width: calc(100% - 44px);
+  margin: 0 auto;
+}
+.careers + .rule,
+.news-article + .rule {
+  width: 720px;
+  max-width: calc(100% - 44px);
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 68px 24px 36px;
+}
+.hero__mark { width: 60px; height: auto; display: block; }
+
+/* ── Sections ─────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+.section { padding: 84px 24px; scroll-margin-top: 24px; }
+
+.section__num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+.section__num--center { text-align: center; }
+
+.section__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: 0.1px;
+  margin: 0;
+  color: var(--ink);
+}
+.section__title--center { text-align: center; width: var(--content-w); max-width: 100%; margin-left: auto; margin-right: auto; }
+.section__title--brand { letter-spacing: 3px; font-size: 34px; }
+
+/* Academic footnote reference + note */
+.footnote-ref {
+  font-size: 0.34em;
+  font-weight: 400;
+  letter-spacing: normal;
+  vertical-align: super;
+  line-height: 0;
+}
+.footnote-ref a { text-decoration: none; color: var(--muted-2); }
+.footnote-ref a:hover { color: var(--ink); }
+
+.footnotes {
+  width: 100%;
+  max-width: 100%;
+  margin: 40px 0 0;
+  padding: 0;
+}
+.footnotes::before {
+  content: "";
+  display: block;
+  width: 520px;
+  max-width: 100%;
+  border-top: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.prose > .footnotes + p {
+  margin-top: 0;
+}
+.prose > p.section__num {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+  margin: 48px 0 14px;
+}
+.prose > p.section__num--center {
+  text-align: center;
+}
+.footnote {
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted-2);
+  margin: 0;
+}
+.footnote__num {
+  font-style: normal;
+  font-size: 0.72em;
+  margin-right: 3px;
+}
+
+/* Intro: centered header + centered prose column */
+.section--intro { padding-top: 20px; padding-bottom: 60px; }
+.prose {
+  width: var(--content-w);
+  max-width: 100%;
+  margin: 56px auto 0;
+}
+.prose > p {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 0 24px;
+}
+.prose > p:last-of-type { margin-bottom: 0; }
+.prose > p > a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose > p > a:hover { color: var(--muted-2); }
+
+/* Numbered sections (Join us / Contact): centered column matching the intro,
+   with the number stacked on top of the text. Equal, taller blocks so a nav
+   click can scroll the section to the top rather than bottoming out the page. */
+.section:not(.section--intro) { min-height: 34vh; }
+.section:not(.section--intro) .section__num,
+.section:not(.section--intro) .section__body {
+  width: var(--content-w);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.section:not(.section--intro) .section__num {
+  margin-bottom: 22px;
+  text-align: center;
+}
+.section:not(.section--intro) .actions { justify-content: center; }
+
+.section__lead {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 26px;
+}
+.section__lead a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s ease;
+}
+.section__lead a:hover { color: var(--muted-2); }
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 7px;
+  padding: 13px 18px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 450;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.btn__icon { font-size: 13px; line-height: 1; }
+.btn--solid { background: var(--solid); color: var(--solid-ink); }
+.btn--solid:hover { opacity: 0.86; }
+.btn--fill { background: var(--fill); color: var(--ink); }
+.btn--fill:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.btn--ghost { background: var(--bg); color: var(--ink); border-color: var(--line); }
+.btn--ghost:hover { background: var(--fill); }
+/* Apply (careers role): same outline pill as the site's other CTAs; the
+   "→" text icon is drawn as the shared arrow-up-right glyph. */
+.btn--join {
+  gap: 2px;
+  padding: 13px 14px 13px 18px;
+  border-radius: 56px;
+  border-color: color-mix(in srgb, var(--ink) 10%, transparent);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.1px;
+}
+.btn--join:hover { background: var(--fill); }
+.btn--join .btn__icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  font-size: 0;
+  line-height: 0;
+  background: currentColor;
+  -webkit-mask: url("assets/icons/arrow-up-right.svg") center / 16px 16px no-repeat;
+  mask: url("assets/icons/arrow-up-right.svg") center / 16px 16px no-repeat;
+}
+
+/* ── Careers page ─────────────────────────────────────────────── */
+.careers {
+  width: 720px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 96px 24px 88px;
+}
+.careers__intro {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-align: center;
+  max-width: 520px;
+  margin: 24px auto 0;
+}
+/* Back link: the same 16px arrow glyph as the home page (Figma "Arrow
+   right"), mirrored. Drawn as a mask so it takes the text colour and flips
+   with the theme. The "←" text stays in the markup for assistive tech. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 0 28px -6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0;
+  line-height: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.back::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("assets/icons/arrow-right.svg") center / 16px 16px no-repeat;
+  mask: url("assets/icons/arrow-right.svg") center / 16px 16px no-repeat;
+  transform: scaleX(-1);
+}
+.back:hover { transform: translateX(-3px); }
+
+.jobs { margin-top: 64px; }
+.jobs__status {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--muted-2);
+  text-align: center;
+  margin: 40px 0;
+}
+.jobs__status a { color: var(--ink); }
+
+.jobs__group + .jobs__group { margin-top: 48px; }
+.jobs__dept {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted-2);
+  margin: 0 0 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.jobs__count { color: var(--muted); }
+
+.job {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 8px 18px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: 6px;
+  transition: background 0.15s ease, padding 0.15s ease;
+}
+.job:hover { background: var(--fill); padding-left: 12px; padding-right: 12px; }
+.job__main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.job__title { font-family: var(--serif); font-size: 19px; line-height: 1.3; }
+.job__meta { font-family: var(--sans); font-size: 13px; font-weight: 300; color: var(--muted-2); }
+.job__aside {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 14px;
+  flex-shrink: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted-2);
+}
+.job__comp { white-space: nowrap; }
+/* Row arrow: same 16px glyph as the home-page news rows */
+.job__arrow {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  font-size: 0;
+  line-height: 0;
+  background: currentColor;
+  color: var(--muted-2);
+  -webkit-mask: url("assets/icons/arrow-right.svg") center / 16px 16px no-repeat;
+  mask: url("assets/icons/arrow-right.svg") center / 16px 16px no-repeat;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.job:hover .job__arrow { color: var(--ink); transform: translateX(2px); }
+
+/* ── Role detail ──────────────────────────────────────────────── */
+.role__meta {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted-2);
+  text-align: center;
+  margin: 16px 0 0;
+}
+.role__body {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-top: 40px;
+}
+.role__body p { margin: 0 0 1em; }
+.role__body p:last-child { margin-bottom: 0; }
+.role__body ul, .role__body ol { margin: 0 0 1em; padding-left: 1.3em; }
+.role__body li { margin: 0.25em 0; }
+.role__body strong { color: var(--ink); font-weight: 500; }
+.role__body a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.careers .role__actions { justify-content: center; margin-top: 40px; }
+.role__apply-note {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted-2);
+  text-align: center;
+  margin: 14px 0 0;
+}
+
+/* ── News list (Join us row style, numbers left of the line) ─── */
+.news-row {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.news-item__num {
+  flex: 0 0 2.4em;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+  padding-top: 18px;
+  text-align: right;
+}
+.news-row .job {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── News article ─────────────────────────────────────────────── */
+.news-article {
+  /* Match .careers so the back control sits in the same place as the news list */
+  width: 720px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 96px 24px 88px;
+  box-sizing: border-box;
+}
+.news-article__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 30px auto 0;
+  background: #fff;
+  border-radius: 7px;
+}
+.news-article .section__num { margin-bottom: 16px; }
+.news-article .section__title {
+  width: 100%;
+  max-width: 100%;
+}
+.news-article__body.prose {
+  width: var(--content-w);
+  max-width: 100%;
+  margin: 40px auto 0;
+  text-align: left;
+}
+.news-article__meta {
+  font-family: var(--sans) !important;
+  font-size: 13px !important;
+  font-weight: 300 !important;
+  color: var(--muted-2) !important;
+  margin-bottom: 28px !important;
+  text-align: center;
+}
+.news-article__body h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 36px 0 14px;
+}
+.news-article__body blockquote {
+  margin: 28px 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--line);
+}
+.news-article__body blockquote p {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ── Top-bar layout (home / about) ────────────────────────────── */
+/* The same .sidebar markup, laid out as a horizontal bar: logo on the left,
+   menu + mode toggle on the right. Reuses the mobile toggle behaviour from
+   script.js and the ≤860px rules below without change. */
+.app--top { flex-direction: column; }
+.sidebar--top {
+  position: sticky;
+  top: 0;
+  inset: auto;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 40px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.sidebar--top .mark { width: 125px; }
+.sidebar--top .nav {
+  margin: 0 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+/* Figma "Nav section button": 40px tall, 12px side padding, 8px radius,
+   14px Inter in the secondary (50% ink) colour, index in mono beside it. */
+.sidebar--top .nav__item {
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 12px;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+  transition: color 0.15s ease;
+}
+/* Hover only: no fill. A 1px line on the item's left edge and the index
+   fading in beside the label. The index keeps its slot so neighbours never
+   shift. The current page gets no marker; it looks like the others at rest. */
+.sidebar--top .nav__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.sidebar--top .nav__item.is-active { background: none; }
+/* The current page's tab is shown in full ink (colour only). */
+.sidebar--top .nav__item.is-active,
+.sidebar--top .nav__item[aria-current="page"] { color: var(--ink); }
+.sidebar--top .nav__item:hover,
+.sidebar--top .nav__item:focus-visible {
+  color: var(--ink);
+  background: none;
+}
+.sidebar--top .nav__item:hover::before,
+.sidebar--top .nav__item:focus-visible::before { opacity: 1; }
+.sidebar--top .mode {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+}
+.sidebar--top .nav__item .nav__num {
+  min-width: 0;
+  font-size: 12px;
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.sidebar--top .nav__item:hover .nav__num,
+.sidebar--top .nav__item:focus-visible .nav__num {
+  opacity: 1;
+  transform: none;
+}
+.sidebar--top .sidebar__footer { margin: 0 0 0 14px; }
+
+/* Desktop top bar hover: the index sits under the label (not beside it), and
+   the left line is the light divider colour, spanning both lines. Positioned
+   absolutely so neighbouring items never move. */
+@media (min-width: 861px) {
+  .sidebar--top .nav__item::before { background: var(--line); top: 11px; bottom: -7px; }
+  .sidebar--top .nav__item .nav__num {
+    position: absolute;
+    left: 12px;
+    top: calc(100% - 8px);
+    line-height: 1.2;
+    transform: translateY(-3px);
+  }
+  .sidebar--top .nav__item:hover .nav__num,
+  .sidebar--top .nav__item:focus-visible .nav__num { transform: none; }
+}
+
+.app--top .main { margin-left: 0; }
+.app--top .hero { padding: 40px 24px 12px; }
+/* List / article pages used to start 96px down beside the fixed sidebar;
+   under a 90px top bar that stacks into a void, so pull them up. */
+.app--top .careers,
+.app--top .news-article,
+.app--top .access { padding-top: 48px; }
+/* Standalone back control (About): same 720px column and 48px offset as
+   the list / article pages, with the hero pulled up underneath it. */
+.page-back {
+  width: 720px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+}
+.page-back .back { margin-bottom: 0; }
+.page-back + .hero { padding-top: 0; }
+.app--top .hero__mark { width: 68px; }
+
+/* Home: index under the seal, title, one left-aligned paragraph, pill CTA */
+:root { --home-col: 629px; }
+.section--home { padding-top: 0; padding-bottom: 20px; }
+.section--home .section__num { margin: 0 0 24px; }
+.section--home .section__title { line-height: 1.2; }
+.prose--home {
+  width: var(--home-col);
+  margin-top: 48px;
+}
+.prose--home > p {
+  color: var(--ink);
+  line-height: 1.4;
+  text-align: left;
+}
+.actions--center { justify-content: center; margin-top: 28px; }
+
+/* Figma "Buttons / outline": 56px pill, 1px 10%-ink border, mono label,
+   16px arrow-up-right glyph, padding 8 / 16 / 8 / 10. */
+.btn--pill {
+  gap: 2px;
+  padding: 13px 14px 13px 18px;
+  border-radius: 56px;
+  border-color: color-mix(in srgb, var(--ink) 10%, transparent);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.1px;
+}
+.btn--pill:hover { background: var(--fill); }
+.btn__glyph { display: block; width: 16px; height: 16px; margin: -1.5px 0; } /* keep pill height equal to text-only pills */
+html[data-theme="dark"] .btn__glyph,
+html[data-theme="dark"] .latest__arrow img { filter: invert(1); }
+
+/* Home featured list: full-bleed rule above, label on the column's left
+   edge, titles aligned under it, 16px arrow to the right of the column.
+   Grid columns: [gutter] [column] [arrow 16px] [gutter] */
+.latest {
+  display: grid;
+  grid-template-columns:
+    minmax(24px, 1fr) minmax(0, var(--home-col)) 16px minmax(24px, 1fr);
+  border-top: 1px solid var(--line);
+  padding-bottom: 72px;
+}
+.latest__label {
+  grid-column: 2;
+  margin: 0;
+  padding: 52px 0 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.latest__item {
+  grid-column: 2 / 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  padding: 24px 0;
+  margin-top: 20px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.latest__item + .latest__item { margin-top: 0; }
+.latest__body {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.latest__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.latest__desc {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.latest__arrow {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  min-height: 92px;
+  transition: transform 0.15s ease;
+}
+.latest__arrow img { display: block; width: 16px; height: 16px; }
+.latest__item:hover .latest__arrow { transform: translateX(3px); }
+.latest__item:hover .latest__title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ── Footer ───────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 28px 32px;
+  margin-top: auto;
+}
+.footer__left, .footer__right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted-2);
+}
+.footer a { text-decoration: none; color: var(--muted-2); }
+.footer a:hover { color: var(--ink); }
+.footer__brand { color: var(--muted-2); }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+/* Medium screens (laptops / split windows): the widest centred column is
+   720px (careers), which clears the 232px fixed sidebar only when the
+   viewport is ≥ ~1184px. Below that, centre the content in the space to the
+   right of the sidebar instead of the full viewport so they never overlap. */
+@media (max-width: 1200px) and (min-width: 861px) {
+  .main { margin-left: var(--sidebar-w); }
+}
+
+@media (max-width: 860px) {
+  .app { flex-direction: column; }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    z-index: 20;
+  }
+  .brand { order: 1; }
+  .mark { width: 116px; }
+  .nav-toggle { display: inline-flex; order: 2; margin-left: auto; }
+
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    margin: 4px 0 0;
+    padding: 8px 0 2px;
+    border-top: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    display: none;
+  }
+  .sidebar.is-open .nav { display: flex; }
+  .nav__item { padding: 11px 8px; }
+
+  .sidebar__footer {
+    order: 4;
+    flex-basis: 100%;
+    display: none;
+    margin: 0;
+    padding-bottom: 6px;
+  }
+  .sidebar.is-open .sidebar__footer { display: block; }
+
+  .main { margin-left: 0; }
+
+  .hero { padding: 48px 24px 18px; }
+  .hero__mark { width: 36px; }
+  .section { padding: 52px 22px; }
+  .section--intro { padding-top: 16px; padding-bottom: 56px; }
+  .prose { margin-top: 36px; }
+  .section__title { font-size: 25px; }
+
+  /* On mobile the side nav is a sticky top bar, so the tall min-heights that
+     shape the desktop scroll behaviour just create empty voids. Let the lower
+     sections size to their content instead. */
+  .section:not(.section--intro) { min-height: auto; }
+  .section:not(.section--intro) .section__num { margin-bottom: 16px; }
+
+  .careers,
+  .news-article { padding: 56px 22px 64px; }
+  .jobs { margin-top: 44px; }
+
+  /* Top-bar pages collapse to the same sticky bar + hamburger as the rest */
+  .sidebar--top { padding: 12px 16px; gap: 14px; background: var(--bg); }
+  .sidebar--top .mark { width: 116px; }
+  .sidebar--top .nav {
+    margin: 4px 0 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  .sidebar--top .nav__item { padding: 11px 12px; min-height: 0; }
+  .sidebar--top .nav__item::before { top: 9px; bottom: 9px; }
+  /* No hover on touch: always show the index in the stacked menu */
+  .sidebar--top .nav__item .nav__num { opacity: 1; transform: none; }
+  .sidebar--top .sidebar__footer { margin: 0; }
+  .app--top .hero { padding: 32px 24px 8px; }
+  .page-back { padding: 40px 22px 0; }
+  .page-back + .hero { padding-top: 0; }
+  .app--top .hero__mark { width: 52px; }
+  .section--home { padding-bottom: 16px; }
+  .section--home .section__num { margin-bottom: 18px; }
+  .prose--home { margin-top: 32px; }
+  .actions--center { margin-top: 24px; }
+
+  /* News list: index moves above the title; arrow stays on the right */
+  .latest {
+    grid-template-columns: 22px minmax(0, 1fr) 16px 22px;
+    padding-bottom: 56px;
+  }
+  .latest__label { grid-column: 2; padding-top: 40px; }
+  .latest__item {
+    grid-column: 2 / 4;
+    grid-template-columns: minmax(0, 1fr) 16px;
+    column-gap: 16px;
+    padding: 20px 0;
+    margin-top: 12px;
+  }
+  .latest__arrow { min-height: 0; }
+  .latest__title { font-size: 22px; }
+  .latest__desc { font-size: 17px; }
+}
+
+@media (max-width: 560px) {
+  .job {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .job__main { min-width: 0; }
+  .job__aside {
+    flex-shrink: 0;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .section__lead br { display: none; }
+  .section__title br { display: none; }
+}

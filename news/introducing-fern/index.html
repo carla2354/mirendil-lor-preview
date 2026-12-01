@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-K29H69GX');</script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=1" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8PFYYFMR3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F8PFYYFMR3');
+  </script>
+
+  <title>Introducing Fern — Mirendil</title>
+  <meta name="description" content="Fern is Mirendil’s first model. It is pretrained from scratch and supports a context window of up to 10M tokens." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Mirendil" />
+  <meta property="og:title" content="Introducing Fern" />
+  <meta property="og:description" content="Fern is Mirendil’s first model. It is pretrained from scratch and supports a context window of up to 10M tokens." />
+  <meta property="og:url" content="https://mirendil.com/news/introducing-fern/" />
+  <meta property="og:image" content="https://mirendil.com/assets/news/introducing-fern-og.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="537" />
+  <meta property="og:image:alt" content="Introducing Fern — Mirendil’s first model with a 10M token context window" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://mirendil.com/assets/news/introducing-fern-og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css?v=113" />
+  <link rel="stylesheet" href="/news/introducing-fern/post.css?v=5" />
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K29H69GX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <div class="app app--top">
+    <!-- ── Top bar (logo left, menu right) ─────────────────────── -->
+    <header class="sidebar sidebar--top">
+      <a class="brand" href="/" aria-label="Mirendil home">
+        <img class="mark" src="/assets/logo-hero.png?v=3" alt="Mirendil" />
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__lines" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a class="nav__item" href="/lor/">
+          <span class="nav__num">2.0</span><span class="nav__label">Lor</span>
+        </a>
+        <a class="nav__item" href="/careers/">
+          <span class="nav__num">3.0</span><span class="nav__label">Join us</span>
+        </a>
+        <a class="nav__item is-active" href="/news/">
+          <span class="nav__num">4.0</span><span class="nav__label">News</span>
+        </a>
+        <a class="nav__item" href="/about/">
+          <span class="nav__num">5.0</span><span class="nav__label">About us</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="mode" id="mode-toggle" type="button" aria-pressed="false">
+          <span class="mode__label">Mode</span>
+          <span class="mode__icon" aria-hidden="true">&#9680;</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Main ────────────────────────────────────────────────── -->
+    <main class="main" id="top">
+      <article class="news-article">
+        <a class="back" href="/news/" aria-label="Back to News">&#8592;</a>
+
+        <p class="section__num section__num--center">4.4</p>
+        <h1 class="section__title section__title--center">Introducing Fern</h1>
+
+        <!-- Hero: a Barnsley fern drawn from points (post.js) -->
+        <div class="fern-hero">
+          <canvas class="fern-hero__art" id="fern-art" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="news-article__body prose">
+          <p>
+            Fern is Mirendil&rsquo;s first model. It is pretrained from scratch and supports a
+            context window of up to 10M tokens. Its first version, Fern <span data-version>0.1</span>,
+            was finished with a short round of post-training. New versions ship frequently.
+          </p>
+          <div class="actions fern-ctas">
+            <a class="btn btn--pill" href="/early-access/"><span>Request early access</span><img class="btn__glyph" src="/assets/icons/arrow-up-right.svg" width="16" height="16" alt="" aria-hidden="true" /></a>
+          </div>
+          <p class="update" id="update"><span class="update__date">Last edited October 27, 2026, 10:00&nbsp;PM PT:</span> We&rsquo;ve corrected <a href="#fig-ctx">Figures 1</a> and <a href="#fig-heat">2</a> to more accurately reflect our training results.</p>
+
+          <h2 id="family">The Mirendil grove</h2>
+
+          <div class="cards">
+            <article class="card">
+              <canvas class="card__art" data-tree="fern" aria-hidden="true"></canvas>
+              <div class="card__head"><h3 class="card__title">Fern</h3><span class="pill"><span data-version>0.1</span> &middot; Latest</span></div>
+              <p class="card__desc">Our most efficient model, built for focused, high-volume agentic tasks.</p>
+              <dl class="specs">
+                <dt>Base model</dt><dd>Mirendil-Base</dd>
+                <dt>Size</dt><dd>0.1&ndash;0.5T params</dd>
+                <dt>Context</dt><dd>Up to 10M tokens</dd>
+                <dt>Input</dt><dd>Text and code</dd>
+                <dt>Built for</dt><dd>High-volume agentic tasks</dd>
+                <dt>Access</dt><dd>Coming soon</dd>
+              </dl>
+              <div class="card__links"><a class="more" href="/news/pretraining-at-scale-without-a-pretraining-team/">How we pretrained it</a></div>
+            </article>
+            <article class="card card--soon">
+              <div class="card__art card__art--img tree--mid" aria-hidden="true"><img class="tree-light" alt="" src="/assets/news/fern-tree-mid-light.png" width="232" height="213"><img class="tree-dark" alt="" src="/assets/news/fern-tree-mid-dark.png" width="232" height="213"></div>
+              <div class="card__head"><span class="pill pill--soon">In pretraining &middot; 80%+</span></div>
+              <p class="card__desc">More capable, for harder and longer-running work.</p>
+              <dl class="specs">
+                <dt>Base model</dt><dd>Mirendil-Base-Large</dd>
+                <dt>Size</dt><dd>0.5&ndash;2T params</dd>
+                <dt>Context</dt><dd>&mdash;</dd>
+                <dt>Input</dt><dd>&mdash;</dd>
+                <dt>Built for</dt><dd>&mdash;</dd>
+                <dt>Access</dt><dd>&mdash;</dd>
+              </dl>
+            </article>
+            <article class="card card--soon">
+              <div class="card__art card__art--img tree--xl" aria-hidden="true"><img class="tree-light" alt="" src="/assets/news/fern-tree-xl-light.png" width="315" height="283"><img class="tree-dark" alt="" src="/assets/news/fern-tree-xl-dark.png" width="315" height="283"></div>
+              <div class="card__head"><span class="pill pill--soon">In pretraining &middot; 20%+</span></div>
+              <p class="card__desc">Our most capable model, for the most demanding work.</p>
+              <dl class="specs">
+                <dt>Base model</dt><dd>Mirendil-Base-XL</dd>
+                <dt>Size</dt><dd>2&ndash;10T params</dd>
+                <dt>Context</dt><dd>&mdash;</dd>
+                <dt>Input</dt><dd>&mdash;</dd>
+                <dt>Built for</dt><dd>&mdash;</dd>
+                <dt>Access</dt><dd>&mdash;</dd>
+              </dl>
+            </article>
+          </div>
+
+          <h2 id="context">Context is intelligence</h2>
+          <p>
+            A language model&rsquo;s capabilities grow with compute, and there are two ways to spend
+            more of it. One is the model&rsquo;s parameter count. The other is its context length. A
+            model with more parameters holds more static knowledge and can carry out more
+            sophisticated reasoning steps. A model with a larger context window can use more
+            task-specific information: draw on more of its own past experience, keep track of more
+            specifications and instructions, integrate evidence from more documents and more code,
+            and look at more data directly.
+          </p>
+          <p>
+            Fern&rsquo;s architecture, training and serving can support up to 10M tokens, about 23 MB
+            of code, at once. That&rsquo;s about half a million lines of code, a codebase on the
+            scale of the Megatron-LM library, dozens to hundreds of complete agent traces, or days of
+            an agent&rsquo;s work, all held in context <em>at the same time</em>.
+          </p>
+          <p>
+            Below, we first show that more context helps even with next-token prediction, the
+            foundation of language model training and of every capability built on it. We then run a
+            basic test of effective access to the long context with a standard benchmark (RULER).
+            More comprehensive long-context results are coming soon.
+          </p>
+
+          <figure class="fig" id="fig-ctx"></figure>
+          <figure class="fig" id="fig-heat"></figure>
+
+          <h2 id="rl">Early post-training results</h2>
+          <p>
+            Fern is built for the focused, high-volume agentic work of anyone building AI: auditing
+            training data, debugging a training run from its logs, and reading agent traces end to
+            end. Fern <span data-version>0.1</span> is Mirendil-Base after a short round of
+            post-training. Here&rsquo;s how it performs on agentic benchmarks at this point.
+          </p>
+
+          <figure class="fig" id="fig-budget"></figure>
+          <figure class="fig" id="fig-rl"></figure>
+          <!-- TODO (Fig. 3): add Fern’s evaluation settings to the caption: harness, attempts, reasoning effort. -->
+          <figure class="fig" id="fig-compare"></figure>
+
+          <h2 id="uses">What Fern is for</h2>
+          <ul class="caps">
+            <li><h3>Works on larger repos</h3><p>A 10M-token context window, so it can work across larger codebases.</p></li>
+            <li><h3>Agentic coding</h3><p>Runs commands, reads the output and keeps going until the tests pass.</p></li>
+            <li><h3>Research code</h3><p>Specialized for the code behind AI models: training loops, data pipelines and evaluations.</p></li>
+            <li><h3>Debugging from logs</h3><p>Works through long logs and stack traces to find where a run went wrong.</p></li>
+            <li><h3>Analyzing full traces</h3><p>Reads an entire agent or training trace end to end, so it can explain what happened and why.</p></li>
+            <li><h3>Auditing training data</h3><p>Scans a whole pretraining shard for duplicates, benchmark contamination and junk.</p></li>
+          </ul>
+
+          <div class="footnotes" id="notes">
+            <p class="footnote" id="fn1">
+              <span class="footnote__num">1</span>
+              Bits per byte is a model&rsquo;s cross-entropy loss per byte of text, so models with
+              different tokenizers can be compared fairly. Lower is better.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <footer class="footer">
+        <div class="footer__right">
+          <a href="mailto:contact@mirendil.com">Contact</a>
+          <a href="https://x.com/mirendil" target="_blank" rel="noopener">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/mirendil/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip"></div>
+
+  <!-- All numbers on the page live here. "placeholder": true marks a figure's data as stand-in values:
+       the figure shows a "Placeholder data" chip, dashed lines and bracketed labels until it is set to false.
+       A figure with "hidden": true is left off the page; the rest are numbered in page order. -->
+  <script type="application/json" id="fern-data">
+    {
+      "release": { "version": "0.1" },
+      "releases": [],
+      "budget": { "hidden": true },
+      "rl": { "hidden": true },
+      "compare": {
+        "num": "Fig. 3",
+        "title": "Agentic coding and terminal benchmarks",
+        "sub": "Pass rate (%). Other models’ scores come from their model cards where available, then the benchmark’s own leaderboard, then other independent leaderboards; failing all three, we ran the evaluation ourselves.",
+        "sources": {
+          "reflection": {"name": "Reflection, Beam model card", "url": "https://reflection.ai/beam-model-card"},
+          "tml": {"name": "Thinking Machines, “Introducing Inkling”", "url": "https://thinkingmachines.ai/news/introducing-inkling/"},
+          "nvUltra": {"name": "NVIDIA, Nemotron 3 Ultra model card", "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"},
+          "nv35": {"name": "NVIDIA (Ultra baseline, Nemotron 3.5 Super VL card)", "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"},
+          "zai": {"name": "Z.ai, GLM-5.3 model card", "url": "https://huggingface.co/zai-org/GLM-5.3"},
+          "kimi": {"name": "Moonshot AI, Kimi K3 announcement", "url": "https://www.kimi.ai/blog/kimi-k3"},
+          "anthropic": {"name": "Anthropic, Claude Opus 5.5 announcement", "url": "https://www.anthropic.com/claude-opus-5-5"},
+          "anthropicCard": {"name": "Anthropic, Claude Opus 5.5 system card", "url": "https://www.anthropic.com/claude-opus-5-5-system-card"},
+          "openai": {"name": "OpenAI, GPT-6 Astra announcement", "url": "https://openai.com/index/gpt-6-astra/"},
+          "scaleV2": {"name": "Scale, SWE-Bench Pro v2 leaderboard (Hard)", "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard"},
+          "scaleAtlas": {"name": "Scale, SWE Atlas Codebase QnA leaderboard", "url": "https://labs.scale.com/leaderboard/sweatlas-qna"},
+          "tbench": {"name": "Terminal-Bench 4.0 leaderboard (Snorkel)", "url": "https://snorkel.ai/leaderboard/terminal-bench-4-0/"},
+          "aa": {"name": "Artificial Analysis, Terminal-Bench 4.0", "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0"},
+          "aaAtlas": {"name": "Artificial Analysis Coding Agent Index v1.5", "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"},
+          "mercorDeep": {"name": "Mercor, DeepSWE v1.1 leaderboard", "url": "https://www.mercor.com/apex/oss-benchmarks/oss-deep-swe-leaderboard/"},
+          "mercorAtlas": {"name": "Mercor, SWE Atlas leaderboard", "url": "https://www.mercor.com/apex/oss-benchmarks/oss-swe-atlas-leaderboard/"},
+          "mercorVerified": {"name": "Mercor, SWE-bench Verified leaderboard", "url": "https://www.mercor.com/apex/oss-benchmarks/oss-swe-bench-verified-leaderboard/"},
+          "vals": {"name": "Vals.ai, SWE-bench Verified (archived Sept 1, 2026)", "url": "https://www.vals.ai/benchmarks/swebench"},
+          "mirendil": {"name": "Run by Mirendil", "url": ""}
+        },
+        "models": [
+          { "id": "fern", "name": "Fern {v}", "ours": true },
+          { "id": "beam", "name": "Beam", "group": "Open-weight" },
+          { "id": "inkling", "name": "Inkling", "group": "Open-weight" },
+          { "id": "nemotron", "name": "Nemotron 3 Ultra", "group": "Open-weight" },
+          { "id": "glm53", "name": "GLM-5.3", "group": "Open-weight" },
+          { "id": "kimi", "name": "Kimi-K3", "group": "Open-weight" },
+          { "id": "gpt6astra", "name": "GPT-6 Astra", "group": "Frontier" },
+          { "id": "opus55", "name": "Claude Opus 5.5", "group": "Frontier" }
+        ],
+        "rows": [
+          { "name": "DeepSWE v1.1", "values": { "fern": 44.2, "beam": 43.3, "inkling": 5.0, "nemotron": 3.5, "nemotron35": 24.7, "glm53": 66.9, "kimi": 67.3, "opus55": 74.2, "gpt6astra": 74.1 },
+            "src": {"fern": {"s": "mirendil", "n": "OpenCode, 1 attempt"}, "beam": "reflection", "inkling": {"s": "mercorDeep", "n": "mini-swe-agent, high effort, average of 3 attempts"}, "nemotron": "nv35", "nemotron35": {"s": "nv35", "n": "Offline evaluation"}, "glm53": {"s": "zai", "n": "mini-swe-agent"}, "kimi": {"s": "kimi", "n": "mini-swe-agent"}, "opus55": "anthropicCard", "gpt6astra": {"s": "openai", "n": "best across effort levels"}} },
+          { "name": "Terminal Bench 4.0", "values": { "fern": 6.1, "beam": 3.0, "inkling": 1.0, "nemotron": 0.0, "nemotron35": 1.0, "glm53": 41.9, "kimi": 12.6, "opus55": 66.4, "gpt6astra": 57.9 },
+            "src": {"fern": {"s": "mirendil", "n": "OpenCode, 1 attempt"}, "beam": {"s": "aa", "n": "mini-swe-agent, average of 3 attempts"}, "inkling": {"s": "aa", "n": "mini-swe-agent, average of 3 attempts"}, "nemotron": "nv35", "nemotron35": {"s": "nv35", "n": "Offline evaluation"}, "glm53": {"s": "aa", "n": "mini-swe-agent, max effort, average of 3 attempts"}, "kimi": {"s": "aa", "n": "mini-swe-agent, average of 3 attempts"}, "opus55": {"s": "anthropic", "n": "xhigh effort"}, "gpt6astra": {"s": "openai", "n": "best across effort levels"}} },
+          { "name": "SWE Atlas Codebase QnA", "short": "SWE Atlas QnA", "values": { "fern": 53.2, "beam": 31.8, "inkling": 21.2, "nemotron": 16.1, "nemotron35": 24.2, "glm53": 59.4, "kimi": 66.1, "opus55": 66.4, "gpt6astra": 59.1 },
+            "src": {"fern": {"s": "mirendil", "n": "OpenCode, 1 attempt"}, "beam": "reflection", "inkling": {"s": "mercorAtlas", "n": "mini-swe-agent, average of 3 attempts"}, "nemotron": {"s": "mirendil", "n": "OpenCode"}, "nemotron35": {"s": "mirendil", "n": "OpenCode"}, "glm53": {"s": "aaAtlas", "n": "OpenCode, max effort, average of 3 attempts"}, "kimi": {"s": "aaAtlas", "n": "Kimi Code CLI, max effort, average of 3 attempts"}, "gpt6astra": {"s": "scaleAtlas", "n": "Codex, xhigh effort"}, "opus55": {"s": "aaAtlas", "n": "Claude Code, max effort, average of 3 attempts"}} },
+          { "name": "SWE-Bench Pro v2-Hard", "short": "SWE-Pro v2 Hard", "values": { "fern": 76.5, "beam": 76.5, "inkling": 56.9, "nemotron": 31.4, "nemotron35": 56.9, "glm53": 84.3, "kimi": 88.2, "opus55": 100.0, "gpt6astra": 90.2 },
+            "src": {"fern": {"s": "mirendil", "n": "OpenCode, 1 attempt"}, "beam": "reflection", "inkling": {"s": "scaleV2", "n": "mini-swe-agent, xhigh effort"}, "nemotron": {"s": "mirendil", "n": "OpenCode"}, "nemotron35": {"s": "mirendil", "n": "OpenCode"}, "glm53": {"s": "scaleV2", "n": "mini-swe-agent, max effort"}, "kimi": {"s": "scaleV2", "n": "mini-swe-agent, max effort"}, "opus55": {"s": "mirendil", "n": "OpenCode"}, "gpt6astra": {"s": "scaleV2", "n": "Codex, high effort"}} },
+          { "name": "SWE-Bench Verified", "values": { "fern": 73.4, "beam": 81.6, "inkling": 77.6, "nemotron": 70.7, "nemotron35": 71.1, "glm53": 95.4, "kimi": 93.4, "opus55": 98.2, "gpt6astra": 86.0 },
+            "src": {"fern": {"s": "mirendil", "n": "OpenCode, 1 attempt"}, "beam": "reflection", "inkling": {"s": "tml", "n": "bash-only"}, "nemotron": "nvUltra", "nemotron35": "nv35", "glm53": {"s": "vals", "n": "mini-swe-agent"}, "kimi": {"s": "vals", "n": "mini-swe-agent"}, "opus55": {"s": "mercorVerified", "n": "mini-swe-agent, max effort, average of 3 attempts"}, "gpt6astra": {"s": "mirendil", "n": "OpenCode"}} }
+        ]
+      },
+      "ctx": {
+        "placeholder": false,
+        "num": "Fig. 4",
+        "title": "Prediction keeps improving as Fern reads more of a repository",
+        "sub": "Cross-entropy in bits per byte¹ (log scale) on Mirendil repositories, concatenated into one 42.9 MB stream and read with overlapping sliding windows. To compare models with different tokenizers, we measure the context window length in bytes. Each window is W bytes and moves forward W/8 at a time, scoring only its newest W/8 bytes; the first window scores all of its bytes. The x-axis is the mean context behind each scored byte. Lower is better.",
+        "note": "The other models were evaluated up to ~1M tokens, their full advertised window or beyond; Fern continues to a 23 MiB window, about 10.2M tokens. Kimi-K3, GLM-5.3, Beam and Inkling (dashed) are post-trained models, which generally score slightly worse on bits per byte than their base versions.",
+        "windows": [32768, 65536, 131072, 262144, 524288, 1048576, 2097152, 3670016, 4194304, 8388608, 16777216, 24117248],
+        "positions": [30709, 61396, 122705, 245059, 488714, 971816, 1921185, 3303148, 3752578, 7145994, 12855335, 16672505],
+        "series": [
+          { "id": "fern", "name": "Fern", "legend": "Fern (Mirendil-Base)", "tokensLabel": "10.2M tokens", "ours": true, "values": [0.2468, 0.2008, 0.1819, 0.1739, 0.1683, 0.1648, 0.1613, 0.1591, 0.1585, 0.1562, 0.1554, 0.1553] },
+          { "id": "kimi", "name": "Kimi-K3", "tokens": 897693, "post": true, "values": [0.2183, 0.1736, 0.1559, 0.1479, 0.1426, 0.1400, 0.1380, 0.1395, null, null, null, null] },
+          { "id": "glm", "name": "GLM-5.3", "tokens": 898478, "labelDy": 4, "post": true, "values": [0.2644, 0.2110, 0.1899, 0.1805, 0.1745, 0.1703, 0.1660, 0.1643, null, null, null, null] },
+          { "id": "deepseek", "name": "DeepSeek-V4-Pro-Base", "tokens": 978304, "labelDy": 6, "values": [0.2693, 0.2147, 0.1916, 0.1815, 0.1743, 0.1697, 0.1651, 0.1627, null, null, null, null] },
+          { "id": "nemotron", "name": "Nemotron 3 Ultra Base", "tokens": 965901, "values": [0.2657, 0.2139, 0.1939, 0.1852, 0.1794, 0.1760, 0.1731, 0.1719, null, null, null, null] },
+          { "id": "beam", "name": "Beam", "tokens": 909363, "labelDy": 12, "post": true, "values": [0.2398, 0.1930, 0.1747, 0.1669, 0.1620, 0.1595, 0.1572, 0.1565, null, null, null, null] },
+          { "id": "inkling", "name": "Inkling", "tokens": 902945, "post": true, "values": [0.3176, 0.2616, 0.2398, 0.2311, 0.2267, 0.2292, 0.2338, 0.2386, null, null, null, null] }
+        ]
+      },
+      "heat": {
+        "placeholder": false,
+        "num": "Fig. 5",
+        "title": "Fern finds and uses information across a 10M-token context",
+        "sub": "Accuracy (%) of Mirendil-Base on five RULER tasks at each context length. Columns give the prompt length in tokens and, below it, the range of mean prompt sizes in bytes across the five tasks (hover a cell for its own). Stronger shading means higher accuracy.",
+        "note": "Scored with RULER’s standard setup: its answer prefix, greedy decoding with thinking off, and exact string matching. Each cell averages 100 examples.",
+        "lengths": ["32K", "128K", "512K", "1M", "2M", "4M", "10M"],
+        "n": [100, 100, 100, 100, 100, 100, 100],
+        "rows": [
+          { "name": "Single needle", "values": [100, 99, 100, 100, 100, 100, 100], "bytes": [148930, 609369, 2441377, 4892050, 9785119, 19574846, 46670168] },
+          { "name": "Multi-key retrieval", "values": [100, 98, 97, 98, 100, 100, 91], "bytes": [147962, 605536, 2445734, 4889483, 9785579, 19573661, 46670486] },
+          { "name": "Multi-key, all needles", "values": [100, 99, 100, 99, 98, 99, 95], "bytes": [112594, 459036, 1844799, 3693879, 7386096, 14773907, 35222952] },
+          { "name": "Variable tracking (Recall)", "metric": "Recall", "values": [100, 100, 100, 100, 98, 97, 100], "bytes": [114926, 468820, 1884365, 3771825, 7546699, 15096421, 35996956] },
+          { "name": "Multi-hop QA (HotpotQA)", "values": [70, 65, 62, 62, 53, 52, 51], "bytes": [136920, 558417, 2251694, 4505215, 9022339, 18051554, 38161216] }
+        ]
+      }
+    }
+  </script>
+
+  <script src="/script.js?v=29"></script>
+  <script src="/news/introducing-fern/post.js?v=6"></script>
+</body>
+</html>

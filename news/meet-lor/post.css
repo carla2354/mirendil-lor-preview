@@ -1,0 +1,153 @@
+/* ── Post-specific styles: Lor hero, lede, use cases with clips, availability ──
+   Everything else (shell, fonts, prose, breakpoints) comes from /styles.css. */
+
+.lor {
+  --ink-2: #474747;
+  --card: #f7f7f7;
+  --fig-line: #e0e0e0;
+}
+html[data-theme="dark"] .lor {
+  --ink-2: #a9a9a4;
+  --card: #151514;
+  --fig-line: #2e2e2c;
+}
+
+/* ── Hero: the Lor app icon, one version per theme ────────────── */
+.lor-hero { margin: 30px auto 0; display: flex; justify-content: center; }
+.lor-hero__art { display: block; width: 134px; height: auto; max-width: 100%; }
+.lor-hero__art--dark { display: none; }
+html[data-theme="dark"] .lor-hero__art--light { display: none; }
+html[data-theme="dark"] .lor-hero__art--dark { display: block; }
+
+/* ── Lede: a one-line claim, then what is true today ──────────── */
+.lor .prose > p.lede {
+  text-align: center;
+  color: var(--ink);
+  margin: 0 0 28px;
+}
+.lede__claim {
+  display: block;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
+.lede__sub {
+  display: block;
+  margin-top: 16px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.lor .lor-ctas { justify-content: center; margin: 0 0 52px; }
+.lor .lor-ctas--final { justify-content: flex-start; margin: 24px 0 0; }
+
+/* ── Hand-off examples ────────────────────────────────────────── */
+.tasks {
+  margin: 30px 0 0;
+  padding: 18px 22px 20px;
+  border-radius: 12px;
+  background: var(--card);
+}
+.tasks__label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin: 0 0 12px;
+}
+.tasks__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tasks__list li {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ── Use cases: the headline is the use case, "How" names the feature ── */
+.uc { margin: 56px 0 0; }
+.uc > p.uc__kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin: 0 0 8px;
+}
+.lor .news-article__body .uc__title { margin: 0 0 14px; }
+.uc > p {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+.uc > p.enabler {
+  margin: 22px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.enabler b { font-weight: 500; color: var(--ink); font-size: 13px; }
+
+/* Clips */
+.shot { margin: 36px 0 0; }
+.shot__clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--fig-line);
+  background: var(--card);
+}
+.shot figcaption {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-2);
+  margin: 10px 0 0;
+}
+.shot figcaption b { font-weight: 500; color: var(--ink-2); }
+
+/* ── Availability ─────────────────────────────────────────────── */
+.avail {
+  margin: 0;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: var(--card);
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 12px 22px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.avail dt { color: var(--muted-2); }
+.avail dd { margin: 0; color: var(--ink); min-width: 0; }
+.avail a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.avail a:hover { color: var(--muted-2); }
+.models { width: 100%; border-collapse: collapse; }
+.models th, .models td { text-align: left; vertical-align: top; padding: 7px 0; border-top: 1px solid var(--line); }
+.models tr:first-child th, .models tr:first-child td { border-top: 0; padding-top: 0; }
+.models th { font-weight: 500; padding-right: 16px; white-space: nowrap; }
+.models td { color: var(--ink-2); }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .lede__claim { font-size: 26px; }
+  .lede__sub { font-size: 17px; }
+  .uc > p { font-size: 17px; }
+  .uc > p.enabler { grid-template-columns: minmax(0, 1fr); }
+  .avail { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 20px 18px; }
+  .avail dd + dt { margin-top: 10px; }
+}
